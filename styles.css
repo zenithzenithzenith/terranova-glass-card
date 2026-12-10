@@ -1,0 +1,309 @@
+/* Inter — SIL Open Font License 1.1, see fonts/OFL-Inter.txt.
+   Local copy; replaces the commercial Helvetica Neue Light that was
+   hot-linked from db.onlinewebfonts.com. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./fonts/inter-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --glass-bleed: 48px;
+  --deep: #05211c;
+  --paper: #f3f7f5;
+  --radius-card: 28px;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #c2ccd3;
+  color: #000;
+  overflow-x: hidden;
+  font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body { margin: 0; }
+
+/* ---------- Background video (100% opacity, no overlay) ---------- */
+.bg-video {
+  position: fixed; top: 0; left: 0;
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* ---------- Off-screen SVG filter host ---------- */
+.glass-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem;
+}
+
+.brand {
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #000;
+  text-decoration: none;
+}
+
+.menu-toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: #000;
+  transition: transform 0.5s cubic-bezier(.2,.7,.1,1), background-color 0.3s ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:last-child  { transform: translateY(-4.5px) rotate(-45deg); }
+.menu-toggle[aria-expanded="true"] span { background: var(--paper); }
+
+.menu-toggle:focus-visible,
+.brand:focus-visible,
+.cta:focus-visible,
+.menu a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* ---------- Hero (single screen, never scrolls) ---------- */
+.hero {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5rem 1.25rem 2rem;
+  overflow: hidden;
+}
+
+/* ---------- Liquid glass card ---------- */
+.glass-card {
+  position: relative;
+  width: min(86vw, 360px);
+  padding: 2.25rem 1.75rem;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.35);
+  animation: float 7s ease-in-out infinite;
+}
+
+/* Live refracted copy of the video, drawn each frame by glass-card.js */
+.glass-canvas {
+  position: absolute;
+  top: calc(var(--glass-bleed) * -1);
+  left: calc(var(--glass-bleed) * -1);
+  width: calc(100% + var(--glass-bleed) * 2);
+  height: calc(100% + var(--glass-bleed) * 2);
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+  filter: url(#liquid-glass-refraction);
+}
+
+/* Edge highlight only — no tint over the video */
+.glass-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glass-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  color: #000;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  margin: 0;
+  font-weight: 300;
+  font-size: 3rem;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.lede {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 30ch;
+}
+
+.cta {
+  margin-top: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* ---------- Slide-in fullscreen menu ---------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--deep);
+  color: var(--paper);
+  visibility: hidden;
+  transform: translateX(100%);
+  transition:
+    transform 0.7s cubic-bezier(.2,.7,.1,1),
+    visibility 0s linear 0.7s;
+}
+
+.menu.is-open {
+  visibility: visible;
+  transform: translateX(0);
+  transition:
+    transform 0.7s cubic-bezier(.2,.7,.1,1),
+    visibility 0s linear 0s;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li + li { margin-top: 0.25rem; }
+
+.menu a {
+  display: inline-block;
+  padding: 0.2rem 0;
+  font-size: clamp(2rem, 7vw, 4rem);
+  font-weight: 300;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(.2,.7,.1,1);
+}
+
+.menu.is-open a {
+  opacity: 1;
+  transform: none;
+}
+
+.menu.is-open li:nth-child(1) a { transition-delay: 0.15s; }
+.menu.is-open li:nth-child(2) a { transition-delay: 0.22s; }
+.menu.is-open li:nth-child(3) a { transition-delay: 0.29s; }
+.menu.is-open li:nth-child(4) a { transition-delay: 0.36s; }
+.menu.is-open li:nth-child(5) a { transition-delay: 0.43s; }
+
+body.menu-open .brand { color: var(--paper); }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* ---------- Breakpoints (Tailwind: sm 640, md 768, lg 1024; min-width) ---------- */
+@media (min-width: 640px) {
+  .glass-card {
+    width: min(82vw, 440px);
+    padding: 2.5rem 2.25rem;
+  }
+  .hero-title { font-size: 3.5rem; }
+  .tagline { font-size: 1.25rem; }
+}
+
+@media (min-width: 768px) {
+  .site-header { padding: 1.75rem 2.5rem; }
+  .glass-card { width: 520px; }
+  .hero-title { font-size: 4.5rem; }
+  .eyebrow { font-size: 0.75rem; }
+  .lede { font-size: 1rem; }
+}
+
+@media (min-width: 1024px) {
+  .glass-card { width: 600px; padding: 3rem 3rem; }
+  .hero-title { font-size: 5.5rem; }
+}
+
+@media (max-height: 560px) {
+  .hero { padding-top: 4.5rem; padding-bottom: 1rem; }
+  .glass-card { padding: 1.5rem 1.5rem; }
+  .hero-title { font-size: 2.75rem; }
+  .lede { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card { animation: none; }
+  .menu,
+  .menu a,
+  .menu-toggle span { transition-duration: 0.01s; }
+}
