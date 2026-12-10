@@ -1,5 +1,7 @@
 # Terranova — liquid glass card
 
+**Live demo:** https://zenithzenithzenith.github.io/terranova-glass-card/
+
 A single-screen landing page: a full-bleed video plays behind a frosted card that
 shows a live, refracted view of the footage. The card is redrawn every frame into
 a canvas, then displaced through an SVG turbulence filter with a separate
