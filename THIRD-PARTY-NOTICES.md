@@ -20,5 +20,8 @@ variable font (OFL, weights 100–900, so the original light weight still works)
 
 `bg.mp4` — the loop behind the glass card — was generated for this repository
 with an AI video model and is released under the same MIT terms as the code: a
-10 s, 24 fps, 1920×1080 studio render of an iridescent glass sphere with a
-twisted band orbiting it, on a pale grey-green seam.
+24 fps, 1920×1080 studio render of an iridescent glass sphere with a twisted
+band orbiting it, on a pale grey-green seam. The rendered take is 10 s and does
+not close on itself, so the loop is built as forward-plus-reversed playback
+(≈20 s) — the motion turns around instead of snapping back to frame 1. Audio is
+stripped; the element is muted.
